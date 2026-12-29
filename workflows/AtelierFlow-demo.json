@@ -1,0 +1,146 @@
+{
+  "name": "AtelierFlow — Démonstration sans API",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "97e2a4e9-56d5-47bc-b76e-ca39e296dbc4",
+      "name": "Lancer la démonstration",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{transcript:\"Pour ce prototype, le tissu A se déforme pendant les finitions. Il faut reprendre les coutures à la main. Avec le tissu A, je prévois une livraison le 18 juin. Avec le tissu B, plus stable, nous pouvons viser le 28 mai, sous réserve de validation du rendu. La date souhaitée est le 28 mai.\",report:{\"constat\": \"Le tissu A se déforme pendant les finitions.\", \"contraintes\": [\"Reprise des coutures à la main.\"], \"date_souhaitee\": \"28 mai\", \"options\": [{\"choix\": \"Conserver le tissu A\", \"consequence\": \"Livraison estimée le 18 juin.\", \"condition\": \"Reprise manuelle des coutures.\"}, {\"choix\": \"Choisir le tissu B\", \"consequence\": \"Livraison visée le 28 mai.\", \"condition\": \"Sous réserve de validation du rendu.\"}], \"inconnues\": [\"Nombre exact d’heures non communiqué.\"], \"question\": \"Souhaites-tu conserver le tissu A ou valider un essai du tissu B ?\"}}}];"
+      },
+      "id": "cc5a8fd7-a89b-4eb6-b0ad-b49064f0845c",
+      "name": "Exemple fictif et IA simulée",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x = $input.first().json;\nconst r = x.report;\nconst str = v => typeof v === 'string' && v.trim().length > 0 && v.length <= 2000;\nconst arr = v => Array.isArray(v) && v.length <= 20 && v.every(str);\nif (!x.transcript || typeof x.transcript !== 'string' || x.transcript.length > 20000) throw new Error('Transcription absente ou trop longue.');\nif (!r || !str(r.constat) || !arr(r.contraintes) || !(r.date_souhaitee === null || str(r.date_souhaitee)) || !Array.isArray(r.options) || r.options.length > 10 || !r.options.every(o => o && str(o.choix) && str(o.consequence) && str(o.condition)) || !arr(r.inconnues) || !str(r.question)) throw new Error('Proposition IA invalide : aucun envoi.');\nconst message = ['Bonjour,','Voici le retour de l’atelier sur le prototype.', 'Constat : '+r.constat, 'Contraintes : '+(r.contraintes.join('; ') || 'Non précisées'), 'Date souhaitée : '+(r.date_souhaitee || 'Non précisée'), 'Options : '+(r.options.map(o=>o.choix+' — '+o.consequence+' ('+o.condition+')').join(' | ') || 'Aucune option documentée'), 'À clarifier : '+(r.inconnues.join('; ') || 'Aucun point signalé'), r.question, 'Merci.'].join('\\n\\n');\nconst esc = s => s.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nreturn [{json:{transcript:x.transcript,report:r,message,reviewHtml:'<h3>Transcription originale</h3><pre>'+esc(x.transcript)+'</pre><h3>Proposition à relire</h3><pre>'+esc(message)+'</pre>',status:'A_VALIDER'}}];"
+      },
+      "id": "e8c66cdf-1ca9-44e0-99f7-9834cabac20d",
+      "name": "Contrôler et préparer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{decision:'REFUSER'}}]; // Modifier en APPROUVER pour tester uniquement l'aperçu."
+      },
+      "id": "44a78950-c94c-45df-89d2-6a0ca6bdfbb3",
+      "name": "Décision simulée",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const draft = $('Contrôler et préparer').first().json;\nconst decision = $input.first().json.decision;\nif (decision !== 'APPROUVER') return [{json:{status:'REFUSE',approved:false}}];\nreturn [{json:{status:'APPROUVE',approved:true,message:draft.message}}];"
+      },
+      "id": "7f306172-a449-4b2b-9286-5638a5fbe492",
+      "name": "Vérifier la décision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const x=$input.first().json; return [{json:{...x,simulation:true,emailEnvoye:false,proposition:$('Contrôler et préparer').first().json.message}}];"
+      },
+      "id": "2ad95d0c-1b47-47b6-8836-e4621624e866",
+      "name": "Résultat sans envoi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Lancer la démonstration": {
+      "main": [
+        [
+          {
+            "node": "Exemple fictif et IA simulée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exemple fictif et IA simulée": {
+      "main": [
+        [
+          {
+            "node": "Contrôler et préparer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contrôler et préparer": {
+      "main": [
+        [
+          {
+            "node": "Décision simulée",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Décision simulée": {
+      "main": [
+        [
+          {
+            "node": "Vérifier la décision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérifier la décision": {
+      "main": [
+        [
+          {
+            "node": "Résultat sans envoi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
