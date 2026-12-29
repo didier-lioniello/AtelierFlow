@@ -12,6 +12,8 @@ Une demande créative peut être techniquement réalisable, mais incompatible av
 
 ## Architecture
 
+![Architecture du workflow AtelierFlow](docs/architecture.svg)
+
 ```mermaid
 flowchart LR
  A[Note vocale] --> B[Transcription]
