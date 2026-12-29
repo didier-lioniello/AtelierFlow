@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+<title id="title">AtelierFlow — Architecture du workflow n8n</title>
+<desc id="desc">La note vocale est transcrite, structurée par IA, contrôlée puis relue par l'atelier. Si approuvée, elle est transmise au créateur, sinon aucun envoi.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#84a6bd"/></marker></defs>
+<rect width="1200" height="670" rx="26" fill="#101c2b"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="44" y="58" fill="#ffffff" font-size="32" font-weight="700">AtelierFlow</text>
+<text x="44" y="88" fill="#b9c9d6" font-size="18">De la note vocale à l’arbitrage créatif</text>
+<text x="1156" y="58" fill="#83d7ca" font-size="16" text-anchor="end">WORKFLOW n8n</text>
+<path d="M44 110H1156" stroke="#30455b"/>
+<g fill="#172b3d" stroke="#416077" stroke-width="1.5">
+<rect x="44" y="151" width="248" height="128" rx="14"/><rect x="332" y="151" width="248" height="128" rx="14"/><rect x="620" y="151" width="248" height="128" rx="14"/><rect x="908" y="151" width="248" height="128" rx="14"/>
+</g>
+<g fill="#83d7ca" font-size="13" font-weight="700" letter-spacing="1.5">
+<text x="62" y="176">ATELIER</text><text x="350" y="176">TRANSCRIPTION</text><text x="638" y="176">INTELLIGENCE ARTIFICIELLE</text><text x="926" y="176">CONTRÔLE</text>
+</g>
+<g fill="#f3f6fa" font-size="20" font-weight="700">
+<text x="62" y="208">Note vocale</text><text x="350" y="208">Audio → texte</text><text x="638" y="208">Reformulation</text><text x="926" y="208">Validation technique</text>
+</g>
+<g fill="#b9c9d6" font-size="15">
+<text x="62" y="235">Contrainte, matière, délai</text><text x="62" y="255">et alternatives exprimées</text>
+<text x="350" y="235">Whisper</text><text x="350" y="255">Transcription française</text>
+<text x="638" y="235">Options et conséquences</text><text x="638" y="255">Inconnues explicites</text>
+<text x="926" y="235">Structure du message</text><text x="926" y="255">Anomalie = arrêt</text>
+</g>
+<g stroke="#84a6bd" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M292 215H325"/><path d="M580 215H613"/><path d="M868 215H901"/><path d="M1032 279V310H600V337"/></g>
+<rect x="418" y="345" width="364" height="107" rx="14" fill="#1d3c42" stroke="#73cec0" stroke-width="2"/>
+<text x="600" y="373" text-anchor="middle" fill="#83d7ca" font-size="13" font-weight="700" letter-spacing="1.2">VALIDATION HUMAINE</text>
+<text x="600" y="405" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">Relire et approuver ?</text>
+<text x="600" y="430" text-anchor="middle" fill="#c6dedb" font-size="15">Transcription originale + brouillon</text>
+<g fill="none" stroke="#84a6bd" stroke-width="2.5" marker-end="url(#arrow)"><path d="M500 452V481H310V510"/><path d="M700 452V481H890V510"/></g>
+<text x="380" y="474" fill="#f3b4a9" font-size="15" font-weight="700">REFUSER</text><text x="746" y="474" fill="#83d7ca" font-size="15" font-weight="700">APPROUVER</text>
+<rect x="128" y="518" width="364" height="90" rx="14" fill="#302b37" stroke="#a56c72"/>
+<rect x="708" y="518" width="364" height="90" rx="14" fill="#1f3842" stroke="#73cec0"/>
+<text x="310" y="553" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Aucun envoi</text>
+<text x="310" y="580" text-anchor="middle" fill="#d3bdc1" font-size="15">Le message reste bloqué</text>
+<text x="890" y="553" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Transmission au créateur</text>
+<text x="890" y="580" text-anchor="middle" fill="#c6dedb" font-size="15">Le créateur arbitre les options</text>
+<text x="600" y="646" fill="#b9c9d6" font-size="15" text-anchor="middle">L’IA clarifie. L’atelier valide. Le créateur décide.</text>
+</g></svg>
