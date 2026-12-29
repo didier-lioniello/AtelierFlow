@@ -1,0 +1,26 @@
+{
+  "transcript": "Pour ce prototype, le tissu A se déforme pendant les finitions. Il faut reprendre les coutures à la main. Avec le tissu A, je prévois une livraison le 18 juin. Avec le tissu B, plus stable, nous pouvons viser le 28 mai, sous réserve de validation du rendu. La date souhaitée est le 28 mai.",
+  "proposition_simulee": {
+    "constat": "Le tissu A se déforme pendant les finitions.",
+    "contraintes": [
+      "Reprise des coutures à la main."
+    ],
+    "date_souhaitee": "28 mai",
+    "options": [
+      {
+        "choix": "Conserver le tissu A",
+        "consequence": "Livraison estimée le 18 juin.",
+        "condition": "Reprise manuelle des coutures."
+      },
+      {
+        "choix": "Choisir le tissu B",
+        "consequence": "Livraison visée le 28 mai.",
+        "condition": "Sous réserve de validation du rendu."
+      }
+    ],
+    "inconnues": [
+      "Nombre exact d’heures non communiqué."
+    ],
+    "question": "Souhaites-tu conserver le tissu A ou valider un essai du tissu B ?"
+  }
+}
